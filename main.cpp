@@ -22,8 +22,8 @@ Eigen::Vector3d marker4(-0.03879,0.04455,0);
 auto geom= std::vector<Eigen::Vector3d>{ marker1, marker2, marker3, marker4 };
 
 //Adjustable parameters
-std::string data_root_path = "D:\ALIGN_PhantomData";
-std::string data_participant_directory = "Phantom_14"; //Participant number
+std::string data_root_path = "E:\ALIGN_PhantomData";
+std::string data_participant_directory = "Phantom_86"; //Participant number
 std::string stereo_camera_calib_file = "StereoCalibration\\CalibFiles\\Calib\\calibration_params_2.yaml";
 
 bool show_us_stream = false; //Show the us stream 
@@ -41,7 +41,7 @@ bool pose_filterJumps = true; //Filter jumps in pose tracking
 float pose_jumpThresholdMetres = 0.3;
 int pose_numFramesUntilSet = 4;
 float pose_smoothing = 0.0f; //We are not smoothing the pose
-int posetracker_timeout = 3; //We wait for 5ms for the pose tracker to update pose
+int posetracker_timeout = 3; //We wait for 3ms for the pose tracker to update pose
 
 int forcesensor_timeout = 2; //We wait for 2 ms, force grabber returns NaN's if waiting more than this
 
@@ -355,7 +355,7 @@ int main()
 				}
 				curr_time = std::chrono::steady_clock::now();
 				auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(curr_time - last_time).count();
-				std::cout << "Pose dt: " << elapsed_ms << std::endl;
+				//std::cout << "Pose dt: " << elapsed_ms << std::endl;
 
 				//********************Checking for Enter Press for Landmarks*****************
 				if (_kbhit() && (_getch() == '\r')&& (landmark_counter<MAX_LANDMARKS)) //if enter is pressed, record landmark in landmark_string

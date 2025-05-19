@@ -3,7 +3,8 @@ import numpy as np
 import cv2
 
 # Path to the 16-bit depth video
-depth_video_path = "../data/P0/depthvideo_27-02-2025_19-32-11.mkv"
+
+depth_video_path = "E:/ALIGN_PhantomData/Phantom_45/depthvideo_25-03-2025_10-07-45.avi"
 
 # Open the video using imageio (FFmpeg backend)
 reader = iio.imiter(depth_video_path, plugin="pyav", format="gray16le")

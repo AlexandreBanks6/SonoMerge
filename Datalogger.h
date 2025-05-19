@@ -23,7 +23,7 @@ const int CROP_Y = 0;
 namespace fs = std::filesystem;
 
 //Header put into the csv file
-const std::string SCANNING_CSV_HEADER="System Time,Run Time (seconds),Depth Frame #,US Frame #,Landmark"
+const std::string SCANNING_CSV_HEADER="System Time,Run Time (seconds),Depth Frame #,US Frame #,Landmark,"
 "CAM_T_US:,T00,T01,T02,R00,R01,R02,R10,R11,R12,R20,R21,R22,FORCE_RAW:,fr0,fr1,fr2,fr3,fr4,fr5,"
 "fr6,fr7,fr8,fr9,fr10,fr11,FORCE_XYZ:,fx,fy,fz,IMU:,temp,g0,g1,g2,a0,a1,a2\n";
 
