@@ -4,7 +4,7 @@ import cv2
 
 # Path to the 16-bit depth video
 
-depth_video_path = "E:/ALIGN_PhantomData/Phantom_45/depthvideo_25-03-2025_10-07-45.avi"
+depth_video_path = "E:/ALIGN_PhantomData/Phantom_93/depthvideo_23-05-2025_16-46-48.avi"
 
 # Open the video using imageio (FFmpeg backend)
 reader = iio.imiter(depth_video_path, plugin="pyav", format="gray16le")
@@ -28,9 +28,10 @@ for depth_frame in reader:
     cv2.imshow("16-bit Depth Video", depth_display_8bit)
 
     # Step through frames manually
-    key = cv2.waitKey(0) & 0xFF
-    if key == 27:  # ESC key to exit
-        break
+    cv2.waitKey(1)
+    # key = cv2.waitKey(0) & 0xFF
+    # if key == 27:  # ESC key to exit
+    #     break
 
     frame_idx += 1  # Increment frame index
 
