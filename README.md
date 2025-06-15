@@ -22,9 +22,9 @@ SonoMerge leverages multi-threading to provide synchronized tracking and recordi
 - Stereo Infrared — 2x8-bit grayscale, 2x848x480 (from left/right cameras of the Intel RealSense D435)
 - Monocular RGB — 24-bit RGB, 848x480 (from left/right cameras of the Intel RealSense D435)
 
-The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. 
+The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the $$cam_T_mom$$
 
-![Test Caption](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
+![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
 # Data Capture Directory Organization
 
