@@ -14,12 +14,12 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), and easy to set
 # Modalities
 SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
 
-- Ultrasound Video --- RGB, 1280x800 (low-latency screencast of Philips app on portable tablet)
-- 6 DOF Ultrasound Probe Pose --- 4x4 homogeneous transformation, translation in meters (tracked with 4 retroreflective IR markers) 
-- 3-axis Gyroscope + 3-axis Accelerometer --- 6x1 vector of raw IMU readings (from [ASM330LHHTR IMU](https://www.st.com/resource/en/datasheet/asm330lhh.pdf))
-- 3-axis Force  --- 3x1 vector of force at probe tip (from sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375))
-- Depth map --- 16-bit, 848x480, use pythonscripts -> depthVideoViewer_16Bit.py to view depth (captured with Intel RealSense D435)
-- Stereo IR --- 
+- Ultrasound Video &mdash RGB, 1280x800 (low-latency screencast of Philips app on portable tablet)
+- 6 DOF Ultrasound Probe Pose &mdash 4x4 homogeneous transformation, translation in meters (tracked with 4 retroreflective IR markers) 
+- 3-axis Gyroscope + 3-axis Accelerometer &mdash 6x1 vector of raw IMU readings (from [ASM330LHHTR IMU](https://www.st.com/resource/en/datasheet/asm330lhh.pdf))
+- 3-axis Force  &mdash 3x1 vector of force at probe tip (from sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375))
+- Depth map &mdash 16-bit, 848x480, use pythonscripts -> depthVideoViewer_16Bit.py to view depth (captured with Intel RealSense D435)
+- Stereo IR &mdash
 
 # Data Capcture Directory Organization
 
