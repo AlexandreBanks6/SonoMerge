@@ -1,4 +1,4 @@
-![image](https://github.com/user-attachments/assets/d74270d6-ae0e-4375-810b-40cb62b3a72a)# Summary
+# Summary
 SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and easy to set up system for multi-modal ultrasound data capture. The package allows for synchronized capture of ultrasound video, 6 DOF pose  of the probe (rotation/translation), gyroscope data, accelerometer data and patient-probe interaction forces as well as a depth map, stereo infrared video, and monocular RGB stream of the scan area. This is all accomplished using equipment with a small physical footprint including the: [Intel RealSense D435](https://www.intelrealsense.com/depth-camera-d435/) camera, [Philips Lumify probe](https://www.philips.co.uk/healthcare/sites/lumify/transducers), a 6-axis force sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375), a router, portable tablet and laptop.
 
 # Author & Contact Information
@@ -13,7 +13,46 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 # Instructions to Run
 
-# Device Compatibility
+# Device Specifications and Connections
+Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
+
+_Tested laptop and OS:_
+
+Runs SonoMerge software performing data collection.
+- OS: Windows 11
+- Laptop Make: Lenovo
+- Processor: 13th Gen Intel Core i9-13900H, 2600 Mhz, 14 Cores, 20 logical processors
+- RAM: 32 GB
+
+_Router:_
+
+Hosts a dedicated wifi connection (no internet), to stream the tablet screen with the ultrasound video to the PC for recording ultrasound frames.
+- TP-Link Archer AX72 AX
+- 5400Mbps
+- WiFi 6 Router
+
+_Ultrasound Probe:_
+
+Used by sonographer and captures video streamed to portable tablet.
+- Philips Lumify
+- Convex Array
+
+_Portable Tablet:_
+
+Runs the Philips Lumify application.
+- Samsung
+- Galaxy Tab S7
+
+_Depth/IR/RGB Camera:_
+
+Captures depth map and infrared/RGB sensor streams of scan area. Tracks retroreflective markers.
+- Intel RealSense
+- D435i
+
+_Retroreflective Markers:_
+Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimation.
+- NDI
+- 11mm Passive Marker Sphere
 
 # Modalities
 SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
@@ -66,7 +105,7 @@ The pose estmiation accuracy of SonoMerge is:
   - y: 1.53
   - z: 1.17
   - Total: 2.30
-  
+Force estimation accuracy depends on calibration of the force sensor and should be evaluated per force sensor.
 
 
 # Detailed Code Descriptions
