@@ -96,7 +96,11 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
      C:\<scrcpy_directory>> adb start-server     
      ```
      
-3. Connect tablet to comput
+2. Force sensor
+   - Connect ultrasound probe's force sensor to laptop via USB-A. Use USB-A female-to-male extender if you need extra cable.
+   - Press and hold the button on force sensor for 5 seconds to start streaming force readings.
+4. RealSense
+5. 
 
 
 # Data Captured Directory
