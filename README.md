@@ -45,7 +45,9 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 6. _Visual Studio Code_
    - [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
    - Install the ESP-IDF; version 1.10.0
+     
 **Linking in Visual Studio**
+
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
 
