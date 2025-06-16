@@ -97,7 +97,8 @@ Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimatio
 Can use computer's internal drive, but we use the samsung T7 connected to the computer's thunderbolt connection which has up to 1050 Mb/s which we have found enough for real-time data collection. 
 
 # Instructions to Setup and Run
-**Setup: **
+
+**Setup:**
 
 1. Setting up the dedicated network:
    - Plug in router
@@ -132,7 +133,8 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
    - Plug Intel RealSense into Laptop via USB-C to USB-A cable
    - Plug two IR emitters into a power source via USB-C to USB-A (power source can either be laptop or standard phone charger)
 
-**Running Code: **
+**Running Code:**
+
 The code is development code and does not have a comprehensive UI. 
 1. Navigate to main.cpp
 2. Change "data_root_path" the data root where you want data to be stored
