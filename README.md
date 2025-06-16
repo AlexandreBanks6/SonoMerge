@@ -16,7 +16,7 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 # Device Specifications and Connections
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
 
-_Tested laptop and OS:_
+**Tested laptop and OS:**
 
 Runs SonoMerge software performing data collection.
 - OS: Windows 11
@@ -24,38 +24,39 @@ Runs SonoMerge software performing data collection.
 - Processor: 13th Gen Intel Core i9-13900H, 2600 Mhz, 14 Cores, 20 logical processors
 - RAM: 32 GB
 
-_Router:_
+**Router:**
 
 Hosts a dedicated wifi connection (no internet), to stream the tablet screen with the ultrasound video to the PC for recording ultrasound frames.
 - TP-Link Archer AX72 AX
 - 5400Mbps
 - WiFi 6 Router
 
-_Ultrasound Probe:_
+**Ultrasound Probe:**
 
 Used by sonographer and captures video streamed to portable tablet.
 - Philips Lumify
 - Convex Array
 
-_Portable Tablet:_
+**Portable Tablet:**
 
 Runs the Philips Lumify application.
 - Samsung
 - Galaxy Tab S7
 
-_Depth/IR/RGB Camera:_
+**Depth/IR/RGB Camera:**
 
 Captures depth map and infrared/RGB sensor streams of scan area. Tracks retroreflective markers.
 - Intel RealSense
 - D435i
 
-_Retroreflective Markers:_
+**Retroreflective Markers:**
 
 Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimation.
 - NDI
 - 11mm Passive Marker Sphere
 
-_Hard Drive_:
+**Hard Drive:**
+
 Can use computer's internal drive, but we use the samsung T7 which has up to 1050 Mb/s which we have found enough for real-time data collection.
 
 # Modalities
@@ -77,7 +78,9 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
 
 The .csv file that SonoMerge stored is organized as follows:
-*Calibration Data Rows:*
+
+***Calibration Data Rows:***
+
 - Row 1: Column labels
 - Row 3: The 'force zeroing', which are the readings from the force sensor taken at the start of the scan when the sonographer is asked to hold the probe vertically (like zeroing a scale).
 - Row 5-7: The force calibration matrix (3x13) converts the raw force readings (1x12 vector) to x,y,z forces. The final column of the force calibration matrix is the contstant offset. These values are taken from calibrating the force sensor with the ATI sensor at the UBC robotics lab.
@@ -86,7 +89,8 @@ The .csv file that SonoMerge stored is organized as follows:
 - Row 17,19,21,23: The stereo camera (left/right IR) calibration params.
 - Row 25: The depth scale (bits to meters) of the depth map.
 
-*Columns:*
+**Columns:**
+
 - Col 1: System Time (unix time with seconds.miliseconds)
 - Col 2: Run Time (seconds.miliseconds)
 - Col 3 & 4: Frame numbers of Intel RealSense (Depth Frame #) and ultrasound (US Frame #) corresponding to each row in the .csv
@@ -99,6 +103,7 @@ The .csv file that SonoMerge stored is organized as follows:
 
 # Pose and Force Estimation Accuracy
 The pose estmiation accuracy of SonoMerge is: 
+
 - Position RMSE (mm):
   - x: 3.48
   - y: 1.92
