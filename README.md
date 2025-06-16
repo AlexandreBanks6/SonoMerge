@@ -1,4 +1,4 @@
-# Summary
+![image](https://github.com/user-attachments/assets/d74270d6-ae0e-4375-810b-40cb62b3a72a)# Summary
 SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and easy to set up system for multi-modal ultrasound data capture. The package allows for synchronized capture of ultrasound video, 6 DOF pose  of the probe (rotation/translation), gyroscope data, accelerometer data and patient-probe interaction forces as well as a depth map, stereo infrared video, and monocular RGB stream of the scan area. This is all accomplished using equipment with a small physical footprint including the: [Intel RealSense D435](https://www.intelrealsense.com/depth-camera-d435/) camera, [Philips Lumify probe](https://www.philips.co.uk/healthcare/sites/lumify/transducers), a 6-axis force sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375), a router, portable tablet and laptop.
 
 # Author & Contact Information
@@ -34,6 +34,7 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
 
 The .csv file that SonoMerge stored is organized as follows:
+**Calibration Data Rows:**
 - Row 1: Column labels
 - Row 3: The 'force zeroing', which are the readings from the force sensor taken at the start of the scan when the sonographer is asked to hold the probe vertically (like zeroing a scale).
 - Row 5-7: The force calibration matrix (3x13) converts the raw force readings (1x12 vector) to x,y,z forces. The final column of the force calibration matrix is the contstant offset. These values are taken from calibrating the force sensor with the ATI sensor at the UBC robotics lab.
@@ -42,7 +43,31 @@ The .csv file that SonoMerge stored is organized as follows:
 - Row 17,19,21,23: The stereo camera (left/right IR) calibration params.
 - Row 25: The depth scale (bits to meters) of the depth map.
 
+**Columns:**
+- Col 1: System Time (unix time with seconds.miliseconds)
+- Col 2: Run Time (seconds.miliseconds)
+- Col 3 & 4: Frame numbers of Intel RealSense (Depth Frame #) and ultrasound (US Frame #) corresponding to each row in the .csv
+- Col 7-18: Homogeneous transformation cam_T_appendage. Translation in meters
+- Col 20-31: Raw force sensor readings from 12 hall effect sensors
+- Col 33-35: Converted x,y,z force sensor readings
+- Col 37: Temperature (always zero, ignore)
+- Col 38-40: Gyroscope readings. Use following equation to convert to rad/sec: g=((g*35)/1000)*(pi/180) where g is the per-axis gyroscope reading
+- Col 41-43: Accelerometer readings. Use following equation to convert to m/(s^2): a=((a*0.122)/1000)*(9.80665) where a is the per-axis accelerometer reading
+
 # Pose and Force Estimation Accuracy
+The pose estmiation accuracy of SonoMerge is: 
+- Position RMSE (mm):
+  - x: 3.48
+  - y: 1.92
+  - z: 2.94
+  - Total: 4.95
+- Rotation RMSE (degrees):
+  - x: 1.23
+  - y: 1.53
+  - z: 1.17
+  - Total: 2.30
+  
+
 
 # Detailed Code Descriptions
 
