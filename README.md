@@ -25,6 +25,30 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
 # Installation
+**Downloads**
+1. _Visual Studio 2019_
+   - https://visualstudio.microsoft.com/vs/older-downloads/
+2. _CMake_
+   - https://cmake.org/
+3. _OpenCV_
+   - Install to preferred directory (we used root)
+   - Good guide: [https://www.youtube.com/watch?v=EqoH3gspQGg](https://www.youtube.com/watch?v=EqoH3gspQGg)
+   - 4.9.0
+   - Should install opencv-4.9.0 and opencv_contrib-4.9.0
+   - Don't need to install with GPU support
+4. _Intel RealSense SDK 2.0 (librealsense)_
+   - v2.52.2
+   - https://github.com/IntelRealSense/librealsense/releases
+   - Install using the windows Intel.RealSense.SDK-WIN10-2.54.2.5684.exe installer: [https://github.com/IntelRealSense/librealsense/releases/download/v2.54.2/Intel.RealSense.SDK-WIN10-2.54.2.5684.exe](https://github.com/IntelRealSense/librealsense/releases/download/v2.54.2/Intel.RealSense.SDK-WIN10-2.54.2.5684.exe)
+5. _SCRCPY_
+   - Install v3.0.2: [https://github.com/Genymobile/scrcpy/tree/v3.0.2](https://github.com/Genymobile/scrcpy/tree/v3.0.2)
+6. _Visual Studio Code_
+   - [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
+   - Install the ESP-IDF; version 1.10.0
+**Linking in Visual Studio**
+- Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
+- Configure the following linking with your respective install paths:
+
 
 # Device Specifications and Connections
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
@@ -80,12 +104,13 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
    - Connect PC and tablet to the same dedicated WiFi network of the router (ours is the router's IoT 5G network)
    - Connect PC to Tablet using USB A-to-USB C cable
    - Go to tablet settings -> developer options -> USB Debugging -> toggle off then on (even if it is on, toggle off then on)
+   - Go to tablet settings -> developer options -> Default USB configuration -> set to Transferring files
    - Open a command prompt, cd to the scrcpy directory, and then run:
      ```
      C:\<scrcpy_directory>> adb tcpip 5555
      C:\<scrcpy_directory>> adb connect <tablet ip address>:5555      
      ```
-   - Replace <tablet ip address> with the IP address of the tablet found in wifi -> about -> IP address
+   - Replace <tablet ip address> with the IP address of the tablet found in settings -> connections -> wifi -> gear icon beside connected network -> scroll down and select view more -> first number under 'IP Address'
    - Unplug usb connection from tablet to laptop
    - To start mirroring the tablet screen run:
      ```
@@ -211,10 +236,10 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 - Must use Visual Studio Code and the ESP-IDF Extension
 - This directory contains a README for mor information on the force sensor firmware
 
-**pythonscripts->depthVideoViewer_16Bit**
+**pythonscripts->depthVideoViewer_16Bit.py**
 - Enables us to view the depth video using OpenCV
 
-**StereoCalibration**
+**StereoCalibration Directory**
 - Run this and capture a series of checkerboard images to calibrate the IR frames
 - Make sure to set the correct checkerboard dimensions using the class constructor
 - Saves camera calibration to a .yaml file
