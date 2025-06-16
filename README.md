@@ -26,8 +26,6 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 
 # Installation
 
-# Instructions to Run
-
 # Device Specifications and Connections
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
 
@@ -72,7 +70,12 @@ Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimatio
 
 **Hard Drive:**
 
-Can use computer's internal drive, but we use the samsung T7 which has up to 1050 Mb/s which we have found enough for real-time data collection.
+Can use computer's internal drive, but we use the samsung T7 connected to the computer's thunderbolt connection which has up to 1050 Mb/s which we have found enough for real-time data collection. 
+
+# Instructions to Setup and Run
+1. Setting up the dedicated network:
+2. Connect tablet to comput
+
 
 # Data Captured Directory
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
