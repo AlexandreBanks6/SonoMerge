@@ -11,6 +11,10 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 # Installation
 
+# Instructions to Run
+
+# Device Compatibility
+
 # Modalities
 SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
 
@@ -26,15 +30,24 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
-# Data Capture Directory Organization
+# Data Captured Directory
+The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
 
-# Instructions to Run
+The .csv file that SonoMerge stored is organized as follows:
+- Row 1: Column labels
+- Row 3: The 'force zeroing', which are the readings from the force sensor taken at the start of the scan when the sonographer is asked to hold the probe vertically (like zeroing a scale).
+- Row 5-7: The force calibration matrix (3x13) converts the raw force readings (1x12 vector) to x,y,z forces. The final column of the force calibration matrix is the contstant offset. These values are taken from calibrating the force sensor with the ATI sensor at the UBC robotics lab.
+- Row 9-11: A calibration matrix to compensate for errors in the original force calibration matrix (rows 5-7 above). Not currently implemented, therfore set to identity.
+- Row 13 & 15: Left and right IR camera intrinsics (calibration matrix and distortion coefficients)
+- Row 17,19,21,23: The stereo camera (left/right IR) calibration params.
+- Row 25: The depth scale (bits to meters) of the depth map.
+
+# Pose and Force Estimation Accuracy
 
 # Detailed Code Descriptions
 
-# Device Compatibility
 # Changing Settings
-# Pose and Force Estimation Accuracy
+
 # Camera Calibration
 # Examples
 # License
