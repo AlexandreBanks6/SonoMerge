@@ -50,7 +50,10 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
-
+  ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_CCPP_GeneralAdditional.png)
+  ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_ConfigVCPP_IncludeLibrary.png)
+  ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_LinkerGeneralInput.png)
+  ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_LinkerInputAdditional.png)
 
 # Device Specifications and Connections
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
