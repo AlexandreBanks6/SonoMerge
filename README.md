@@ -3,7 +3,7 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 # Author & Contact Information
 
-*Name:* Alexandre L. Banks Gadbois
+*Author:* Alexandre L. Banks Gadbois
 
 *Email:* alexandre_banksgadbois@hms.harvard.edu
 
@@ -57,6 +57,7 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 
 # Device Specifications and Connections
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
+
 
 **Tested laptop and OS:**
 
@@ -180,7 +181,7 @@ The .csv file that SonoMerge stored is organized as follows:
 - Col 41-43: Accelerometer readings. Use following equation to convert to m/(s^2): a=((a*0.122)/1000)*(9.80665) where a is the per-axis accelerometer reading
 
 # Pose and Force Estimation Accuracy
-The pose estmiation accuracy of SonoMerge is: 
+The pose estmiation accuracy of SonoMerge is (NDI Polaris tracker is used as gold standard): 
 
 - Position RMSE (mm):
   - x: 3.48
@@ -272,6 +273,5 @@ The RealSense.h class has a number of constants that can be changed. We found th
 USVideoStreaming.h has a variable that you must change depending on the name of the scrcpy window we are capturing frames from.
 IRSegmentation.h has constants that can be changed for the blob detection. We found the current parameter values worked best.
 
-# Camera Calibration
 # Examples
 # License
