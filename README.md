@@ -9,6 +9,21 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 *Affiliations:* Harvard University, University of British Columbia, University of Oxford
 
+# Modalities
+SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
+
+- Ultrasound Video — 24-bit RGB, 1280x800 (low-latency screencast of Philips app on portable tablet)
+- 6 DOF Ultrasound Probe Pose — 4x4 homogeneous transformation, translation in meters (tracked with 4 retroreflective IR markers) 
+- 3-axis Gyroscope + 3-axis Accelerometer — 6x1 vector of raw IMU readings (from [ASM330LHHTR IMU](https://www.st.com/resource/en/datasheet/asm330lhh.pdf))
+- 3-axis Force — 3x1 vector of force at probe tip (from sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375))
+- Depth map — 16-bit, 848x480, use pythonscripts -> depthVideoViewer_16Bit.py to view depth (captured with Intel RealSense D435)
+- Stereo Infrared — 2x8-bit grayscale, 2x848x480 (from left/right cameras of the Intel RealSense D435)
+- Monocular RGB — 24-bit RGB, 848x480 (from left/right cameras of the Intel RealSense D435)
+
+The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking 4 retroreflective NDI markers using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
+
+![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
+
 # Installation
 
 # Instructions to Run
@@ -58,21 +73,6 @@ Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimatio
 **Hard Drive:**
 
 Can use computer's internal drive, but we use the samsung T7 which has up to 1050 Mb/s which we have found enough for real-time data collection.
-
-# Modalities
-SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
-
-- Ultrasound Video — 24-bit RGB, 1280x800 (low-latency screencast of Philips app on portable tablet)
-- 6 DOF Ultrasound Probe Pose — 4x4 homogeneous transformation, translation in meters (tracked with 4 retroreflective IR markers) 
-- 3-axis Gyroscope + 3-axis Accelerometer — 6x1 vector of raw IMU readings (from [ASM330LHHTR IMU](https://www.st.com/resource/en/datasheet/asm330lhh.pdf))
-- 3-axis Force — 3x1 vector of force at probe tip (from sensor developed in [1](https://ieeexplore.ieee.org/abstract/document/10542375))
-- Depth map — 16-bit, 848x480, use pythonscripts -> depthVideoViewer_16Bit.py to view depth (captured with Intel RealSense D435)
-- Stereo Infrared — 2x8-bit grayscale, 2x848x480 (from left/right cameras of the Intel RealSense D435)
-- Monocular RGB — 24-bit RGB, 848x480 (from left/right cameras of the Intel RealSense D435)
-
-The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking 4 retroreflective NDI markers using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
-
-![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
 # Data Captured Directory
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
