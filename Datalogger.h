@@ -7,7 +7,7 @@
 #include <fstream>
 #include <sstream>
 #include <vector>
-#include <zstd.h>
+//#include <zstd.h>
 
 //Constants for cropping the realsense frames to only the ROI (not doing this now)
 const bool IS_ROI_CROP = false;

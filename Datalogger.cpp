@@ -163,7 +163,8 @@ Datalogger::Datalogger(std::string root_path, std::string participant_directory,
 
 
 	//Opens the Zstandard compressed file for writting
-	//if (fopen_s(&_depth_zstd_file, _depth_file.c_str(), "wb") != 0) {
+	//if (fopen_s(&_depth_
+	// _file, _depth_file.c_str(), "wb") != 0) {
 	//	throw std::runtime_error("Failed to open compressed file.");
 	//}
 
