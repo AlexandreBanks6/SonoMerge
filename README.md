@@ -164,6 +164,15 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 
 # Detailed Code Descriptions
 
+**ObstetricUS_Project.sln**
+- Main Visual Studio project file
+
+**main.cpp**
+- Initializes the different devices
+- Coordinates the different threads (realsense camera, pose tracker, force sensor thread, ultrasound frame streamer)
+- Displays video streams in real-time if desired
+- Allows 
+
 # Changing Settings
 
 # Camera Calibration
