@@ -220,13 +220,24 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 - Saves camera calibration to a .yaml file
   
 # Changing Settings
-- Allows adjusting the following data capture and real-time display parameters:
-  - show_us_stream -> Shows the us stream
-  - show_pose -> Shows the pose on entire image
-  - show_clip_area_andkeypoints -> Show the clipped area around the marker, also show keypoints
-  - show_ir -> Shows the left ir frame
-  - show_depth -> shows the depth map
-  - 
+A number of display and data capture settings can be changed directly in the main.cpp function:
+- show_us_stream -> Shows the us stream
+- show_pose -> Shows the pose on entire image
+- show_clip_area_andkeypoints -> Show the clipped area around the marker, also show keypoints
+- show_ir -> Shows the left ir frame
+- show_depth -> shows the depth map
+- realsense_timeout -> Thread timeout for the Realsense. Frame Grabber Returns False if waiting more than 35 ms (not a polling approach, but safeguard)
+- pose_markerDiameter -> IR Marker diameter in meters
+- pose_filterJumps -> Filter jumps in pose tracking
+- float pose_jumpThresholdMetres -> Threshold of jump to start filtering
+- pose_smoothing -> If we are smoothing pose
+- posetracker_timeout -> We wait give pose tracker thread this amount of time to update pose (not a polling approach)
+- forcesensor_timeout -> force grabber returns NaN's if waiting more than this
+- us_timeout = 2 -> We wait for 2 ms for us frames, else return NaN's (this is not a polling approach)'
+
+The RealSense.h class has a number of constants that can be changed. We found the ones currently set worked best for pose estimation.
+USVideoStreaming.h has a variable that you must change depending on the name of the scrcpy window we are capturing frames from.
+IRSegmentation.h has constants that can be changed for the blob detection. We found the current parameter values worked best.
 
 # Camera Calibration
 # Examples
