@@ -51,13 +51,20 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_CCPP_GeneralAdditional.png)
+  
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_ConfigVCPP_IncludeLibrary.png)
+  
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_LinkerGeneralInput.png)
+  
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_LinkerInputAdditional.png)
 
 # Device Specifications and Connections
+
 Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
 
+![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/EquipmentSetup.png)
+
+![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ConnectionsDiagram.png)
 
 **Tested laptop and OS:**
 
@@ -135,10 +142,11 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
    - Connect ultrasound probe's force sensor to laptop via USB-A. Use USB-A female-to-male extender if you need extra cable
    - Press and hold the button on force sensor for 5 seconds to start streaming force readings
 4. RealSense
-   - Ensure the IR emitter holder is mounted to the RealSense if it is not already
+   - Ensure the IR emitter holder is mounted to the RealSense if it is not already (see image below)
    - Mount RealSense on tripod
    - Plug Intel RealSense into Laptop via USB-C to USB-A cable
    - Plug two IR emitters into a power source via USB-C to USB-A (power source can either be laptop or standard phone charger)
+   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/IRMount.png)
 
 **Running Code:**
 
