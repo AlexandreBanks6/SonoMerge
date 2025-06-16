@@ -20,7 +20,7 @@ SonoMerge leverages multi-threading to provide synchronized tracking and recordi
 - Stereo Infrared — 2x8-bit grayscale, 2x848x480 (from left/right cameras of the Intel RealSense D435)
 - Monocular RGB — 24-bit RGB, 848x480 (from left/right cameras of the Intel RealSense D435)
 
-The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking 4 retroreflective NDI markers using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
+The IR and RGB cameras need have been calibrated using the StereoCalibration subdirectory. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking 4 retroreflective NDI markers using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
 
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
@@ -45,11 +45,14 @@ The IR and RGB cameras have been calibrated. All pose data is w.r.t. the left IR
 6. _Visual Studio Code_
    - [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
    - Install the ESP-IDF; version 1.10.0
+7. _Eigen_
+   - Comes with SonoMerge under "Include" directory
      
 **Linking in Visual Studio**
 
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
+  
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_CCPP_GeneralAdditional.png)
   
   ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/Linking_ConfigVCPP_IncludeLibrary.png)
