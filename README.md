@@ -284,5 +284,5 @@ The RealSense.h class has a number of constants that can be changed. We found th
 USVideoStreaming.h has a variable that you must change depending on the name of the scrcpy window we are capturing frames from.
 IRSegmentation.h has constants that can be changed for the blob detection. We found the current parameter values worked best.
 
-# Examples
 # License
+This work is protected under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license.
