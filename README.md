@@ -7,7 +7,7 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 *Email:* alexandre_banksgadbois@hms.harvard.edu
 
-*Affiliations:* Harvard University, University of British Columbia, University of Oxford
+*Affiliations:* Harvard University, University of British Columbia (Robotics and Control Laboratory; Dr. Septimiu Salcudean), University of Oxford (Noble Group Dr. Alison Noble)
 
 # Modalities
 SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
