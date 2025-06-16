@@ -73,6 +73,8 @@ Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimatio
 Can use computer's internal drive, but we use the samsung T7 connected to the computer's thunderbolt connection which has up to 1050 Mb/s which we have found enough for real-time data collection. 
 
 # Instructions to Setup and Run
+**Setup: **
+
 1. Setting up the dedicated network:
    - Plug in router
    - Connect PC and tablet to the same dedicated WiFi network of the router (ours is the router's IoT 5G network)
@@ -97,11 +99,25 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
      ```
      
 2. Force sensor
-   - Connect ultrasound probe's force sensor to laptop via USB-A. Use USB-A female-to-male extender if you need extra cable.
-   - Press and hold the button on force sensor for 5 seconds to start streaming force readings.
+   - Connect ultrasound probe's force sensor to laptop via USB-A. Use USB-A female-to-male extender if you need extra cable
+   - Press and hold the button on force sensor for 5 seconds to start streaming force readings
 4. RealSense
-5. 
+   - Ensure the IR emitter holder is mounted to the RealSense if it is not already
+   - Mount RealSense on tripod
+   - Plug Intel RealSense into Laptop via USB-C to USB-A cable
+   - Plug two IR emitters into a power source via USB-C to USB-A (power source can either be laptop or standard phone charger)
 
+**Running Code: **
+The code is development code and does not have a comprehensive UI. 
+1. Navigate to main.cpp
+2. Change "data_root_path" the data root where you want data to be stored
+3. Change "data_participant_directory" to the name of the directory for this scan
+4. Build and Run in Visual Studio (ctrl+F5) with Release and x64 modes set
+5. Zeroing and getting registration sweeps:
+   - UI will prompt to ask sonographer to hold probe vertically and zero. Press enter to zero.
+   - Then sonographer sweeps from pelvis -> fundus landmark. Press Enter at start (pelvis) and end (fundus) landmarks.
+   - Finally, sonographer sweeps from right lateral -> left laterla. Press Enter at start (right lateral) and end (left lateral) landmarks.
+6. Leave code running until end of data collection and then quit window.
 
 # Data Captured Directory
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
