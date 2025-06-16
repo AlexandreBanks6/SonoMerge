@@ -62,6 +62,7 @@ Runs SonoMerge software performing data collection.
 - Laptop Make: Lenovo
 - Processor: 13th Gen Intel Core i9-13900H, 2600 Mhz, 14 Cores, 20 logical processors
 - RAM: 32 GB
+- Required ports: 2 USB-A ports, 1 USB-C Thunderbolt port
 
 **Router:**
 
