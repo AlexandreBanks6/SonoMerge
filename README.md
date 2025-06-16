@@ -171,9 +171,62 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 - Initializes the different devices
 - Coordinates the different threads (realsense camera, pose tracker, force sensor thread, ultrasound frame streamer)
 - Displays video streams in real-time if desired
-- Allows 
+- Allows adjusting the real-time display and data capture parameters
 
+**RealSense Class (RealSense.h & RealSense.cpp)**
+- Runs on separate thread
+- The software interface with the Intel RealSense camera
+- The main public functions are:
+  - RealSenseInit() -> Initializes the width/height, frames per second, if the laser is enabled, the laser power, the gain of the IR cameras, if we are filtering, and the autoexposure
+  - start() -> Begins the RealSense thread (receiving frames)
+  - stop() -> Ends the RealSense thread (stops receiving frames)
+ For pose tracking using the retroreflective NDI markers, it was found that enabling the laser with a power of 50, setting the gain to 16, disabling the autoexposure and setting the manual exposure to 1000 worked best.
+
+**ShellSensorReader Class (ShellSensorReader.h & ShellSensorReader.cpp)**
+- Runs on separate thread
+- Reads the force sensor and IMU, runs on separate thread
+- Reads the force sensor and IMU as lines from the serial buffer sent over USB from the force sensor
+- The force serial lines start with the "FSN:" tag, and the IMU line starts with the "TGA:" tag
+
+**USVideoStreaming class (ShellSensorReader.h & ShellSensorReader.cpp)**
+- Runs on separate thread
+- Captures the ultrasound video from the scrcpy window using getFrame() function
+- Ensure WINDOWDISPLAYNAME is set to the name of the scrcpy window
+
+**IRSementation Class (IRSementation.h & IRSementation.cpp)**
+- Called by pose tracker class to segment the markers in the IR frames and triangulate them in 3D space
+- Pass camera calibration params to this to do segmentation & triangulation correctly
+- We found 'blob' detection worked best in setDetectionMode()
+
+**PoseTracker Class (PoseTracker.h & PoseTracker.cpp)**
+- Runs on separate thread
+- Used to compute cam_T_appendage homogeneous transformation
+- Pass the rigid geometry of the four markers as a vector of Eigen 3 vectors
+- We found setting the pose_filterJumps to true worked best
+- Call the update() method to pass the two infrared frames to the pose tracker
+- The pose is returne using getPose() after waiting for a new pose to be available in a thread-safe way (see main.cpp)
+
+**FTFirmware Directory**
+- Contains the code that must be flashed to the force sensor via the USB interface
+- Must use Visual Studio Code and the ESP-IDF Extension
+- This directory contains a README for mor information on the force sensor firmware
+
+**pythonscripts->depthVideoViewer_16Bit**
+- Enables us to view the depth video using OpenCV
+
+**StereoCalibration**
+- Run this and capture a series of checkerboard images to calibrate the IR frames
+- Make sure to set the correct checkerboard dimensions using the class constructor
+- Saves camera calibration to a .yaml file
+  
 # Changing Settings
+- Allows adjusting the following data capture and real-time display parameters:
+  - show_us_stream -> Shows the us stream
+  - show_pose -> Shows the pose on entire image
+  - show_clip_area_andkeypoints -> Show the clipped area around the marker, also show keypoints
+  - show_ir -> Shows the left ir frame
+  - show_depth -> shows the depth map
+  - 
 
 # Camera Calibration
 # Examples
