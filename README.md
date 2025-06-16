@@ -50,9 +50,13 @@ Captures depth map and infrared/RGB sensor streams of scan area. Tracks retroref
 - D435i
 
 _Retroreflective Markers:_
+
 Passive retroreflective markers tracked by depth sensor for 6 DOF pose estimation.
 - NDI
 - 11mm Passive Marker Sphere
+
+_Hard Drive_:
+Can use computer's internal drive, but we use the samsung T7 which has up to 1050 Mb/s which we have found enough for real-time data collection.
 
 # Modalities
 SonoMerge leverages multi-threading to provide synchronized tracking and recording (at ~30 Hz) of the following modalities (detailed list):
