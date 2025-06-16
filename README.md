@@ -124,7 +124,7 @@ The multi-modal data captured with SonoMerge is saved to a directory as shown in
 
 The .csv file that SonoMerge stored is organized as follows:
 
-***Calibration Data Rows:***
+**Calibration Data Rows:**
 
 - Row 1: Column labels
 - Row 3: The 'force zeroing', which are the readings from the force sensor taken at the start of the scan when the sonographer is asked to hold the probe vertically (like zeroing a scale).
