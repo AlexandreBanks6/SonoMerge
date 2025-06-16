@@ -74,7 +74,29 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
 
 # Instructions to Setup and Run
 1. Setting up the dedicated network:
-2. Connect tablet to comput
+   - Plug in router
+   - Connect PC and tablet to the same dedicated WiFi network of the router (ours is the router's IoT 5G network)
+   - Connect PC to Tablet using USB A-to-USB C cable
+   - Go to tablet settings -> developer options -> USB Debugging -> toggle off then on (even if it is on, toggle off then on)
+   - Open a command prompt, cd to the scrcpy directory, and then run:
+     ```
+     C:\<scrcpy_directory>> adb tcpip 5555
+     C:\<scrcpy_directory>> adb connect <tablet ip address>:5555      
+     ```
+   - Replace <tablet ip address> with the IP address of the tablet found in wifi -> about -> IP address
+   - Unplug usb connection from tablet to laptop
+   - To start mirroring the tablet screen run:
+     ```
+     C:\<scrcpy_directory>> ./scrcpy --max-size 1920 --video-bit-rate 6M --max-fps 30 --video-codec=h265 --video-encoder=OMX.qcom.video.encoder.hevc.cq
+     ```
+   - Make sure not to minimize scrcpy window and ensure all of it is on the screen. You can pull other windows in front of it though.
+   - If setting up the dedicated network doesn't work, run the following commands and try the above steps again:
+     ```
+     C:\<scrcpy_directory>> adb kill-server
+     C:\<scrcpy_directory>> adb start-server     
+     ```
+     
+3. Connect tablet to comput
 
 
 # Data Captured Directory
