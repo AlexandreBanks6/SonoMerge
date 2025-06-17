@@ -25,7 +25,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
 # Installation
-**Downloads**
+### Downloads
 1. _Visual Studio 2019_
    - https://visualstudio.microsoft.com/vs/older-downloads/
 2. _CMake_
@@ -48,7 +48,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 7. _Eigen_
    - Comes with SonoMerge under "Include" directory
      
-**Linking in Visual Studio**
+### Linking in Visual Studio
 
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
