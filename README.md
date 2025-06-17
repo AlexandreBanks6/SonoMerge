@@ -161,7 +161,7 @@ The code is development code and does not have a comprehensive UI.
 5. Zeroing and getting registration sweeps:
    - UI will prompt to ask sonographer to hold probe vertically and zero. Press enter to zero.
    - Then sonographer sweeps from pelvis -> fundus landmark. Press Enter at start (pelvis) and end (fundus) landmarks.
-   - Finally, sonographer sweeps from right lateral -> left laterla. Press Enter at start (right lateral) and end (left lateral) landmarks.
+   - Finally, sonographer sweeps from right lateral -> left lateral. Press Enter at start (right lateral) and end (left lateral) landmarks.
 6. Leave code running until end of data collection and then quit window.
 
 # Data Captured Directory
