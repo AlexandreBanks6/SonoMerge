@@ -5,7 +5,7 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 *Author:* Alexandre L. Banks Gadbois
 
-*Email:* alexandre_banksgadbois@hms.harvard.edu
+*Email:* alexandre_banksgadbois@hms.harvard.edu or abanksga@unb.ca
 
 *Affiliations:* Harvard University, University of British Columbia (Robotics and Control Laboratory; Dr. Septimiu Salcudean), University of Oxford (Noble Group Dr. Alison Noble)
 
@@ -63,7 +63,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 
 # Device Specifications and Connections
 
-Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
+Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room. We found that for fetal ultrasound scans, the best position of the camera was: 1) When looking down from the bird's eye view, the camera is positioning about 45 degrees from the participants legs and on the opposite side of the body as the sonographer and is about 1/2 a meter awat from the scan site, 2) When looking at the side, the camera is positioned at about a 30 degree angle to the horizontal and is about 1/2 a meter above the patient.
 
 ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/EquipmentSetup.png)
 
