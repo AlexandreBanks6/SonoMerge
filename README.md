@@ -5,7 +5,7 @@ SonoMerge is C++ software enabling a reliable, real-time (30Hz), calibrated, and
 
 *Author:* Alexandre L. Banks Gadbois
 
-*Email:* alexandre_banksgadbois@hms.harvard.edu
+*Email:* alexandre_banksgadbois@hms.harvard.edu or abanksga@unb.ca
 
 *Affiliations:* Harvard University, University of British Columbia (Robotics and Control Laboratory; Dr. Septimiu Salcudean), University of Oxford (Noble Group Dr. Alison Noble)
 
@@ -25,7 +25,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
 # Installation
-**Downloads**
+### Downloads
 1. _Visual Studio 2019_
    - https://visualstudio.microsoft.com/vs/older-downloads/
 2. _CMake_
@@ -48,7 +48,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 7. _Eigen_
    - Comes with SonoMerge under "Include" directory
      
-**Linking in Visual Studio**
+### Linking in Visual Studio
 
 - Copy realsense2.dll (from bin\x64 of realsense install), opencv_world490.dll (from build\bin\Release folder of OpenCV install), opencv_videoio_ffmpeg490_64.dll (from build\bin\Release folder of OpenCV install), opencv_img_hash490.dll (from build\bin\Release folder of OpenCV install)
 - Configure the following linking with your respective install paths:
@@ -63,7 +63,7 @@ The IR and RGB cameras need have been calibrated using the StereoCalibration sub
 
 # Device Specifications and Connections
 
-Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room.
+Below is a diagram of the connections for the multi-modal data collection and an image of the setup in an ultrasound room. We found that for fetal ultrasound scans, the best position of the camera was: 1) When looking down from the bird's eye view, the camera is positioning about 45 degrees from the participants legs and on the opposite side of the body as the sonographer and is about 1/2 a meter awat from the scan site, 2) When looking at the side, the camera is positioned at about a 30 degree angle to the horizontal and is about 1/2 a meter above the patient.
 
 ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/EquipmentSetup.png)
 
@@ -115,7 +115,7 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
 
 # Instructions to Setup and Run
 
-**Setup:**
+### Setup:
 
 1. Setting up the dedicated network:
    - Plug in router
@@ -151,7 +151,7 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
    - Plug two IR emitters into a power source via USB-C to USB-A (power source can either be laptop or standard phone charger)
    ![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/IRMount.png)
 
-**Running Code:**
+### Running Code:
 
 The code is development code and does not have a comprehensive UI. 
 1. Navigate to main.cpp
@@ -161,7 +161,7 @@ The code is development code and does not have a comprehensive UI.
 5. Zeroing and getting registration sweeps:
    - UI will prompt to ask sonographer to hold probe vertically and zero. Press enter to zero.
    - Then sonographer sweeps from pelvis -> fundus landmark. Press Enter at start (pelvis) and end (fundus) landmarks.
-   - Finally, sonographer sweeps from right lateral -> left laterla. Press Enter at start (right lateral) and end (left lateral) landmarks.
+   - Finally, sonographer sweeps from right lateral -> left lateral. Press Enter at start (right lateral) and end (left lateral) landmarks.
 6. Leave code running until end of data collection and then quit window.
 
 # Data Captured Directory
@@ -169,7 +169,7 @@ The multi-modal data captured with SonoMerge is saved to a directory as shown in
 
 The .csv file that SonoMerge stored is organized as follows:
 
-**Calibration Data Rows:**
+### Calibration Data Rows:
 
 - Row 1: Column labels
 - Row 3: The 'force zeroing', which are the readings from the force sensor taken at the start of the scan when the sonographer is asked to hold the probe vertically (like zeroing a scale).
@@ -179,7 +179,7 @@ The .csv file that SonoMerge stored is organized as follows:
 - Row 17,19,21,23: The stereo camera (left/right IR) calibration params.
 - Row 25: The depth scale (bits to meters) of the depth map.
 
-**Columns:**
+### Columns:
 
 - Col 1: System Time (unix time with seconds.miliseconds)
 - Col 2: Run Time (seconds.miliseconds)
@@ -209,16 +209,16 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 
 # Detailed Code Descriptions
 
-**ObstetricUS_Project.sln**
+### ObstetricUS_Project.sln
 - Main Visual Studio project file
 
-**main.cpp**
+### main.cpp
 - Initializes the different devices
 - Coordinates the different threads (realsense camera, pose tracker, force sensor thread, ultrasound frame streamer)
 - Displays video streams in real-time if desired
 - Allows adjusting the real-time display and data capture parameters
 
-**RealSense Class (RealSense.h & RealSense.cpp)**
+### RealSense Class (RealSense.h & RealSense.cpp)
 - Runs on separate thread
 - The software interface with the Intel RealSense camera
 - The main public functions are:
@@ -227,23 +227,23 @@ Force estimation accuracy depends on calibration of the force sensor and should 
   - stop() -> Ends the RealSense thread (stops receiving frames)
  For pose tracking using the retroreflective NDI markers, it was found that enabling the laser with a power of 50, setting the gain to 16, disabling the autoexposure and setting the manual exposure to 1000 worked best.
 
-**ShellSensorReader Class (ShellSensorReader.h & ShellSensorReader.cpp)**
+### ShellSensorReader Class (ShellSensorReader.h & ShellSensorReader.cpp)
 - Runs on separate thread
 - Reads the force sensor and IMU, runs on separate thread
 - Reads the force sensor and IMU as lines from the serial buffer sent over USB from the force sensor
 - The force serial lines start with the "FSN:" tag, and the IMU line starts with the "TGA:" tag
 
-**USVideoStreaming class (ShellSensorReader.h & ShellSensorReader.cpp)**
+### USVideoStreaming class (ShellSensorReader.h & ShellSensorReader.cpp)
 - Runs on separate thread
 - Captures the ultrasound video from the scrcpy window using getFrame() function
 - Ensure WINDOWDISPLAYNAME is set to the name of the scrcpy window
 
-**IRSementation Class (IRSementation.h & IRSementation.cpp)**
+### IRSementation Class (IRSementation.h & IRSementation.cpp)
 - Called by pose tracker class to segment the markers in the IR frames and triangulate them in 3D space
 - Pass camera calibration params to this to do segmentation & triangulation correctly
 - We found 'blob' detection worked best in setDetectionMode()
 
-**PoseTracker Class (PoseTracker.h & PoseTracker.cpp)**
+### PoseTracker Class (PoseTracker.h & PoseTracker.cpp)
 - Runs on separate thread
 - Used to compute cam_T_appendage homogeneous transformation
 - Pass the rigid geometry of the four markers as a vector of Eigen 3 vectors
@@ -251,15 +251,15 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 - Call the update() method to pass the two infrared frames to the pose tracker
 - The pose is returne using getPose() after waiting for a new pose to be available in a thread-safe way (see main.cpp)
 
-**FTFirmware Directory**
+### FTFirmware Directory
 - Contains the code that must be flashed to the force sensor via the USB interface
 - Must use Visual Studio Code and the ESP-IDF Extension
 - This directory contains a README for mor information on the force sensor firmware
 
-**pythonscripts->depthVideoViewer_16Bit.py**
+### pythonscripts->depthVideoViewer_16Bit.py
 - Enables us to view the depth video using OpenCV
 
-**StereoCalibration Directory**
+### StereoCalibration Directory
 - Run this and capture a series of checkerboard images to calibrate the IR frames
 - Make sure to set the correct checkerboard dimensions using the class constructor
 - Saves camera calibration to a .yaml file
