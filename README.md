@@ -20,7 +20,7 @@ SonoMerge leverages multi-threading to provide synchronized tracking and recordi
 - Stereo Infrared — 2x8-bit grayscale, 2x848x480 (from left/right cameras of the Intel RealSense D435)
 - Monocular RGB — 24-bit RGB, 848x480 (from left/right cameras of the Intel RealSense D435)
 
-The IR and RGB cameras need have been calibrated using the StereoCalibration subdirectory. All pose data is w.r.t. the left IR camera on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking 4 retroreflective NDI markers using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
+The IR and RGB cameras have been calibrated using the StereoCalibration and RGBCalibration subdirectories. All pose data is w.r.t. to the the left IR camera coordinate's system on the RealSense. Below is an image of relevant transformations in tracking the ultrasound probe pose. SonoMerge tracks the cam_T_appendage homogeneous transformation (the tracking appendage w.r.t. the left IR camera) by tracking the 4 retroreflective NDI markers making up the tracking appendage using the two IR cameras in the Intel RealSense. This is done through stereo triangulation combined with the pose estimation algorithm in [2](https://ieeexplore.ieee.org/document/10522652). The appendange_T_probe transformation is a static transformation that gives the probe tip w.r.t. the appendage and is given by appendange_T_probe=[1,0,0,0.005;0,1,0,-0.16304;0,0,1,-0.005;0,0,0,1].
 
 ![Important Transformations](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/ImportantTransformations.png)
 
@@ -116,6 +116,8 @@ Can use computer's internal drive, but we use the samsung T7 connected to the co
 # Instructions to Setup and Run
 
 ### Setup:
+
+The system should take about 15-25 minutes to set up.
 
 1. Setting up the dedicated network:
    - Plug in router
