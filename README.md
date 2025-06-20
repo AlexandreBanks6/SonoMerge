@@ -264,7 +264,12 @@ Force estimation accuracy depends on calibration of the force sensor and should 
 - Enables us to view the depth video using OpenCV
 
 ### StereoCalibration Directory
-- Run this and capture a series of checkerboard images to calibrate the IR frames
+- Run this and capture a series of checkerboard images to calibrate the two IR cameras
+- Make sure to set the correct checkerboard dimensions using the class constructor
+- Saves camera calibration to a .yaml file
+
+### RGBCalibration Directory
+- Run this and capture a series of checkerboard images to calibrate the RGB Camera
 - Make sure to set the correct checkerboard dimensions using the class constructor
 - Saves camera calibration to a .yaml file
   
