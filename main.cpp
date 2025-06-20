@@ -22,8 +22,8 @@ Eigen::Vector3d marker4(-0.03879,0.04455,0);
 auto geom= std::vector<Eigen::Vector3d>{ marker1, marker2, marker3, marker4 };
 
 //Adjustable parameters
-std::string data_root_path = "E:\ALIGN_PhantomData";
-std::string data_participant_directory = "Phantom_100"; //Participant number
+std::string data_root_path = "E:\ALIGN_PhantomData\RepeatabilityStudy";
+std::string data_participant_directory = "RepeatStudy_20"; //Participant number
 std::string stereo_camera_calib_file = "StereoCalibration\\CalibFiles\\Calib\\calibration_params_2.yaml";
 
 bool show_us_stream = false; //Show the us stream 
