@@ -169,6 +169,8 @@ The code is development code and does not have a comprehensive UI.
 # Data Captured Directory
 The multi-modal data captured with SonoMerge is saved to a directory as shown in the following image. The 16-bit depth, 8-bit left/right IR, 24-bit RGB, and 24-bit RGB ultrasound videos are all saved as separate .avi files. The pose, force, gyroscope, accelerometer, calibration and time stamps/frame numbers (for syncrhonizing with the stored videos) are all in the "scandata_<datetime>.csv".
 
+![](https://github.com/AlexandreBanks6/SonoMerge/blob/main/DemoImages/DirectoryOrganization.png)
+
 The .csv file that SonoMerge stored is organized as follows:
 
 ### Calibration Data Rows:
